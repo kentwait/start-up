@@ -1,0 +1,15 @@
+services:
+  startup:
+    build: .
+    container_name: startup
+    stdin_open: true
+    tty: true
+    environment:
+      - AZURE_AI_FOUNDRY_ENDPOINT=${AZURE_AI_FOUNDRY_ENDPOINT}
+      - AZURE_AI_FOUNDRY_API_KEY=${AZURE_AI_FOUNDRY_API_KEY}
+      - AZURE_AI_FOUNDRY_MODEL=${AZURE_AI_FOUNDRY_MODEL:-kimi-k2-thinking}
+    volumes:
+      # Persist sessions
+      - ./sessions:/app/sessions
+      # Allow editing prompts without rebuild
+      - ./prompts:/app/prompts:ro
